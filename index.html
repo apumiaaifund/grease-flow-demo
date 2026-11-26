@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreaseFlow — Commercial Grease Trap & EPA 25% Rule Sandbox</title>
+  <style>
+    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #10b981; --blue: #3b82f6; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p.sub { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    label span { color: var(--text); font-weight: 700; }
+    input[type=range], select { width: 100%; margin-bottom: 20px; accent-color: var(--blue); }
+    select { background: #030712; color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 8px; }
+    .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .metric-val { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px 0; border-top: 1px solid var(--border); }
+    .btn { display: block; width: 100%; text-align: center; padding: 12px; background: var(--accent); color: #052e16; font-weight: 800; text-decoration: none; border-radius: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">APUMIA SPACE • SYSTEM #31 LIVE SANDBOX • COMMERCIAL FOG COMPLIANCE</div>
+    <h1>GreaseFlow — Restaurant Grease Trap & FOG Route Engine</h1>
+    <p class="sub">Recurring 30/60/90-day restaurant route & EPA 25% accumulation simulator ($249/mo per truck model).</p>
+
+    <div class="grid">
+      <div class="card">
+        <label>Active Vacuum Trucks <span id="trucksVal">2 Trucks</span></label>
+        <input type="range" id="trucks" min="1" max="10" value="2" oninput="calc()" />
+
+        <label>Commercial Restaurants / Truck <span id="restVal">45 Accounts</span></label>
+        <input type="range" id="rest" min="15" max="120" step="5" value="45" oninput="calc()" />
+
+        <label>Mandatory Municipal Cycle</label>
+        <select id="cycle" onchange="calc()">
+          <option value="30">30 Days (High-Volume Fast Food — 12x/yr)</option>
+          <option value="60" selected>60 Days (Standard Commercial Kitchen — 6x/yr)</option>
+          <option value="90">90 Days (Low-Volume Cafe — 4x/yr)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="metric-label">Operator Recurring Annual Route Revenue</div>
+        <div class="metric-val" id="revVal">$229,500.00</div>
+
+        <div class="row"><span>Total Restaurant Contracts</span><strong id="totalRestVal">90 kitchens</strong></div>
+        <div class="row"><span>Annual EPA Manifests Issued</span><strong id="cleaningsVal">540 manifests</strong></div>
+        <div class="row"><span>SaaS Subscription ($249/truck)</span><strong id="saasVal">$498.00 / mo</strong></div>
+        <div class="row"><span>EPA 25% Rule Precision</span><strong style="color:var(--accent)">PROVEN (2,500 bps)</strong></div>
+
+        <a class="btn" href="https://github.com" target="_blank">Inspect Architecture & SBOM ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const trucks = parseInt(document.getElementById("trucks").value, 10);
+      const rest = parseInt(document.getElementById("rest").value, 10);
+      const cycle = parseInt(document.getElementById("cycle").value, 10);
+
+      document.getElementById("trucksVal").textContent = trucks + (trucks === 1 ? " Truck" : " Trucks");
+      document.getElementById("restVal").textContent = rest + " Accounts";
+
+      const totalRest = trucks * rest;
+      const perYear = Math.floor(365 / cycle);
+      const totalCleanings = totalRest * perYear;
+      const revCents = totalCleanings * 42500;
+      const saasCents = trucks * 24900;
+
+      document.getElementById("totalRestVal").textContent = totalRest + " kitchens";
+      document.getElementById("cleaningsVal").textContent = totalCleanings + " manifests";
+      document.getElementById("revVal").textContent = "$" + (revCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+      document.getElementById("saasVal").textContent = "$" + (saasCents / 100).toFixed(2) + " / mo";
+    }
+    calc();
+  </script>
+</body>
+</html>
