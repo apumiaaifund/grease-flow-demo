@@ -1,3 +1,5 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/apumiaaifund/grease-flow-demo)](https://m8ven.ai/mcp/apumiaaifund/grease-flow-demo?s=readme)
+
 ---
 project: grease-flow
 category: Vertical B2B SaaS & Commercial FOG Compliance Engine
